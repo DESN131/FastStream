@@ -132,18 +132,18 @@ export class HoldSpeedController {
 
   /**
    * Applies the configured playback rate after the delay.
-   * @param {number} rate - The multiplier to apply.
+   * @param {number} rate - The absolute playback rate to apply.
    */
   activate(rate) {
     if (this.lastSpeed !== null || !this.client.player) {
       return;
     }
     this.lastSpeed = this.client.playbackRate;
-    this.client.playbackRate = this.lastSpeed * rate;
+    this.client.playbackRate = rate;
     this.client.play();
 
     // Read the rate back from the client because a player may clamp it.
-    this.showOverlay(this.client.playbackRate || this.lastSpeed * rate);
+    this.showOverlay(this.client.playbackRate || rate);
     this.holdUsed = true;
     this.suppressClick = true;
   }

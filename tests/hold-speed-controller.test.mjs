@@ -160,6 +160,23 @@ test('activates after the delay and restores the previous rate', () => {
   assert.equal(controller.blocksContextMenu, false);
 });
 
+test('hold speed uses the configured rate when playback is already faster', () => {
+  const harness = controllerHarness({
+    client: {playbackRate: 1.5},
+    config: {rate: 2},
+  });
+  const {controller, client, timers} = harness;
+
+  controller.begin();
+  timers.runAll();
+
+  assert.equal(client.playbackRate, 2);
+  assert.deepEqual(harness.shownRates, [2]);
+
+  controller.complete({}, () => {});
+  assert.equal(client.playbackRate, 1.5);
+});
+
 test('a short press replays its normal action without speeding up', () => {
   const harness = controllerHarness();
   const {controller, client, timers} = harness;
